@@ -1,0 +1,3 @@
+# Solo per server Apache. GitHub Pages, Netlify e Cloudflare Pages usano 404.html da soli.
+ErrorDocument 404 /404.html
+DirectoryIndex index.html

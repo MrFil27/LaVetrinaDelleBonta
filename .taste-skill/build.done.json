@@ -1,0 +1,11 @@
+{
+ "page": "index.html",
+ "url": null,
+ "root": null,
+ "kind": "place",
+ "category": "pasticceria, caffetteria, panetteria e norcineria",
+ "primary": "Dove siamo",
+ "rounds": 3,
+ "start": "2026-11-30T20:06:51.542Z",
+ "by": "gate.mjs --start"
+}
