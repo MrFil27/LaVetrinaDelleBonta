@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="320" height="240" role="img" aria-labelledby="t-pane">
+  <title id="t-pane">Segnaposto fotografico della panetteria</title>
+  <rect width="800" height="600" fill="#A6232B"/>
+  <rect x="48" y="48" width="704" height="504" fill="none" stroke="#FAF5E2" stroke-width="2" stroke-dasharray="10 8"/>
+  <text x="50%" y="298" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="26" fill="#FAF5E2">Foto della panetteria</text>
+  <text x="50%" y="340" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" letter-spacing="6" fill="#FAF5E2">SEGNAPOSTO</text>
+</svg>

@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="it" data-type="place">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La Vetrina delle Bontà — pasticceria, caffetteria, panetteria e norcineria</title>
+<meta name="description" content="La Vetrina delle Bontà — Lucaroni &amp; Grilli: pasticceria, caffetteria, panetteria e norcineria sotto lo stesso marchio. Sito in costruzione, dati di contatto da completare.">
+<meta name="page-type" content="place">
+<meta name="site-kind" content="other">
+<meta name="page-kind" content="place">
+<meta name="theme-color" content="#FAF5E2">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="La Vetrina delle Bontà — pasticceria, caffetteria, panetteria e norcineria">
+<meta property="og:description" content="Lucaroni &amp; Grilli: pasticceria, caffetteria, panetteria e norcineria sotto lo stesso marchio. Sito in costruzione.">
+<meta property="og:image" content="assets/img/share.svg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+<link rel="apple-touch-icon" href="assets/logo.svg">
+<!-- <link rel="canonical" href="https://[dominio del cliente]/"> --> <!-- niente dominio reale finché non esiste -->
+<link rel="preload" href="assets/fonts/fraunces-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(function(){document.documentElement.classList.add('m-enter-done')},700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(function(){document.documentElement.classList.add('mo-safe')},2500)</script>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Salta al contenuto</a>
+    <a class="nav__brand" href="#top" aria-label="La Vetrina delle Bontà, torna all'inizio">
+      <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+        <circle cx="50" cy="50" r="47" fill="#FAF5E2" stroke="#A6232B" stroke-width="4"/>
+        <circle cx="50" cy="50" r="38" fill="none" stroke="#A6232B" stroke-width="1" opacity="0.5"/>
+        <path d="M31 30 L41 30 L41 60 L58 60 L58 69 L31 69 Z" fill="#16192A"/>
+        <path d="M69.5 37.5 A19 19 0 1 0 69.5 63.5 L69.5 54.5 L60.5 54.5 L60.5 46.5 L78 46.5 L78 67 A27 27 0 1 1 78 33 Z" fill="#16192A"/>
+      </svg>
+      <span class="nav__brand-text">La Vetrina delle Bontà</span>
+    </a>
+
+    <nav aria-label="Sezioni della pagina">
+      <ul class="nav__links">
+        <li><a class="nav__link" href="#mestieri">Mestieri</a></li>
+        <li><a class="nav__link" href="#storia">Storia</a></li>
+        <li><a class="nav__link" href="#ordinazione">Ordinazioni</a></li>
+        <li><a class="nav__link" href="#dove-siamo">Visita</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav__actions">
+      <span class="nav__phone" aria-hidden="false">
+        <span aria-hidden="true">☎</span>
+        <span class="ph" data-ph="TELEFONO">⟨ TELEFONO: da completare ⟩</span>
+      </span>
+    </div>
+
+    <details class="nav-mobile">
+      <summary aria-label="Apri il menu"><span class="bars"><span></span><span></span><span></span></span></summary>
+      <div class="nav-mobile__panel">
+        <ul>
+          <li><a href="#mestieri">Mestieri</a></li>
+          <li><a href="#storia">Storia</a></li>
+          <li><a href="#ordinazione">Ordinazioni</a></li>
+          <li><a href="#dove-siamo">Visita</a></li>
+        </ul>
+        <p class="nav-mobile__phone"><span class="ph" data-ph="TELEFONO">⟨ TELEFONO: da completare ⟩</span></p>
+      </div>
+    </details>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- 1. Apertura -->
+  <section class="hero" id="apertura" data-enter aria-labelledby="hero-h">
+    <img class="hero__wordmark" src="assets/img/monogramma-sfondo.svg" alt="" aria-hidden="true">
+    <div class="wrap hero__grid">
+      <div class="hero__text hero-text">
+        <p class="hero__kicker" data-enter-el>Pasticceria · Caffetteria · Panetteria · Norcineria</p>
+        <h1 id="hero-h" data-enter-el>La Vetrina delle Bontà<br><span class="hero__h1-cat">Pasticceria, caffetteria, panetteria e norcineria</span></h1>
+        <p class="hero__firma" data-enter-el>Lucaroni &amp; Grilli <span class="hero__anno">dal <span class="ph" data-ph="ANNO_FONDAZIONE">⟨ ANNO_FONDAZIONE: da completare ⟩</span></span></p>
+        <p class="hero__lead" data-enter-el>Siamo quattro mestieri sotto lo stesso marchio: pasticceria, caffetteria, panetteria e norcineria.</p>
+        <div class="btn-row" data-enter-el>
+          <a class="btn btn--primary" href="#dove-siamo">Dove siamo</a>
+          <!-- "Contattaci" porta all'ancora #chiamaci (telefono/WhatsApp): quando TELEFONO sarà compilato,
+               trasformare questo link in tel:+39... così il pulsante avvierà davvero una chiamata. -->
+          <a class="btn btn--secondary" href="#chiamaci">Contattaci</a>
+        </div>
+
+        <div class="hero__crafts" role="navigation" aria-label="I quattro mestieri, accesso rapido" data-enter-el>
+          <ul class="craft-stack">
+            <li><a href="#pasticceria"><span class="n">01</span><span class="name">Pasticceria</span></a></li>
+            <li><a href="#caffetteria"><span class="n">02</span><span class="name">Caffetteria</span></a></li>
+            <li><a href="#panetteria"><span class="n">03</span><span class="name">Panetteria</span></a></li>
+            <li><a href="#norcineria"><span class="n">04</span><span class="name">Norcineria</span></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. I quattro mestieri -->
+  <section class="section" id="mestieri" aria-labelledby="mestieri-h">
+    <div class="wrap">
+      <div class="section__head">
+        <span class="kicker">I quattro mestieri</span>
+        <h2 id="mestieri-h">Un'unica vetrina, quattro mestieri</h2>
+        <p class="statement" data-moment="word-highlight">Siamo pasticceria, caffetteria, panetteria e norcineria, sotto un solo nome: <strong>Lucaroni &amp; Grilli</strong>.</p>
+      </div>
+
+      <div class="crafts">
+        <article class="craft" id="pasticceria">
+          <div class="craft__media">
+            <figure class="craft__figure">
+              <img src="assets/img/mestiere-pasticceria.svg" width="800" height="600" loading="lazy" decoding="async" alt="Segnaposto grafico: qui andrà una fotografia del banco della pasticceria. Immagine non reale, da sostituire.">
+            </figure>
+          </div>
+          <div class="craft__text">
+            <span class="craft__eyebrow">01 — Pasticceria</span>
+            <h3>La pasticceria</h3>
+            <span class="ph ph--block" data-ph="MESTIERI_PASTICCERIA"><span class="ph-label">⟨ MESTIERI_PASTICCERIA: da completare ⟩</span><br>Elenco di quello che si trova al banco: da inserire.</span>
+          </div>
+        </article>
+
+        <article class="craft craft--reverse" id="caffetteria">
+          <div class="craft__media">
+            <figure class="craft__figure">
+              <img src="assets/img/mestiere-caffetteria.svg" width="800" height="600" loading="lazy" decoding="async" alt="Segnaposto grafico: qui andrà una fotografia del banco della caffetteria. Immagine non reale, da sostituire.">
+            </figure>
+          </div>
+          <div class="craft__text">
+            <span class="craft__eyebrow">02 — Caffetteria</span>
+            <h3>La caffetteria</h3>
+            <span class="ph ph--block" data-ph="MESTIERI_CAFFETTERIA"><span class="ph-label">⟨ MESTIERI_CAFFETTERIA: da completare ⟩</span><br>Elenco di quello che si trova al banco: da inserire.</span>
+          </div>
+        </article>
+
+        <article class="craft" id="panetteria">
+          <div class="craft__media">
+            <figure class="craft__figure">
+              <img src="assets/img/mestiere-panetteria.svg" width="800" height="600" loading="lazy" decoding="async" alt="Segnaposto grafico: qui andrà una fotografia del banco della panetteria. Immagine non reale, da sostituire.">
+            </figure>
+          </div>
+          <div class="craft__text">
+            <span class="craft__eyebrow">03 — Panetteria</span>
+            <h3>La panetteria</h3>
+            <span class="ph ph--block" data-ph="MESTIERI_PANETTERIA"><span class="ph-label">⟨ MESTIERI_PANETTERIA: da completare ⟩</span><br>Elenco di quello che si trova al banco: da inserire.</span>
+          </div>
+        </article>
+
+        <article class="craft craft--reverse" id="norcineria">
+          <div class="craft__media">
+            <figure class="craft__figure">
+              <img src="assets/img/mestiere-norcineria.svg" width="800" height="600" loading="lazy" decoding="async" alt="Segnaposto grafico: qui andrà una fotografia del banco della norcineria. Immagine non reale, da sostituire.">
+            </figure>
+          </div>
+          <div class="craft__text">
+            <span class="craft__eyebrow">04 — Norcineria</span>
+            <h3>La norcineria</h3>
+            <span class="ph ph--block" data-ph="MESTIERI_NORCINERIA"><span class="ph-label">⟨ MESTIERI_NORCINERIA: da completare ⟩</span><br>Elenco di quello che si trova al banco: da inserire.</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. La bottega (sezione "storia" in DESIGN.md §4; titolo reso con un sostantivo concreto, deroga §D) -->
+  <section class="section section--alt" id="storia" aria-labelledby="storia-h">
+    <div class="wrap">
+      <div class="section__head">
+        <span class="kicker">Chi siamo</span>
+        <h2 id="storia-h">La bottega di Lucaroni &amp; Grilli</h2>
+      </div>
+      <div class="storia">
+        <div class="storia__text">
+          <span class="ph ph--block" data-ph="STORIA">
+            <span class="ph-label">⟨ STORIA: da completare ⟩</span><br>
+            Cinque o dieci righe, in prima persona plurale: chi sono Lucaroni e Grilli, come è nata la bottega, cosa si fa di diverso qui. Da scrivere quando questi fatti saranno disponibili.
+          </span>
+        </div>
+        <figure class="storia__figure">
+          <img src="assets/img/storia-bottega.svg" width="800" height="600" loading="lazy" decoding="async" alt="Segnaposto grafico: qui andrà una fotografia della bottega o dei titolari. Immagine non reale, da sostituire.">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Su ordinazione -->
+  <section class="section" id="ordinazione" aria-labelledby="ordinazione-h">
+    <div class="wrap">
+      <div class="section__head">
+        <span class="kicker">Prenotazioni</span>
+        <h2 id="ordinazione-h">Le ordinazioni</h2>
+        <p class="section__lead">Cosa prepariamo su prenotazione, e con quanto anticipo.</p>
+      </div>
+
+      <div class="orders__body">
+        <div class="orders__table">
+          <div class="orders__row">
+            <span class="ph ph--block" data-ph="ORDINAZIONI">
+              <span class="ph-label">⟨ ORDINAZIONI: da completare ⟩</span><br>
+              Elenco di cosa si prenota e con quanto anticipo (es. torte, panettoni, buffet): da inserire qui, in forma di tabella leggibile.
+            </span>
+          </div>
+        </div>
+        <figure class="orders__figure">
+          <img src="assets/img/ordinazioni-ritiro.svg" width="800" height="600" loading="lazy" decoding="async" alt="Segnaposto grafico: qui andrà una fotografia del banco ritiri su ordinazione. Immagine non reale, da sostituire.">
+        </figure>
+      </div>
+
+      <div class="orders__cta" id="chiamaci">
+        <div>
+          <h3>Telefono e WhatsApp della Vetrina</h3>
+          <p>Per ordinazioni e disponibilità: telefono o WhatsApp.</p>
+        </div>
+        <div class="orders__contacts">
+          <p><span class="ph" data-ph="TELEFONO">⟨ TELEFONO: da completare ⟩</span></p>
+          <p><span class="ph" data-ph="WHATSAPP">⟨ WHATSAPP: da completare ⟩</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Dove siamo -->
+  <section class="section section--alt" id="dove-siamo" aria-labelledby="visit-h">
+    <div class="wrap">
+      <div class="section__head">
+        <span class="kicker">Dove siamo</span>
+        <h2 id="visit-h">Dove siamo</h2>
+      </div>
+
+      <div class="visit">
+        <div class="visit__info">
+          <address class="visit__addr">
+            <span class="ph" data-ph="INDIRIZZO" data-address-text>⟨ INDIRIZZO: da completare ⟩</span>
+          </address>
+          <p><span class="ph" data-ph="TELEFONO">⟨ TELEFONO: da completare ⟩</span></p>
+          <div class="hours">
+            <p class="t-label visit__hours-label">Orari</p>
+            <span class="ph ph--block" data-ph="ORARI">
+              <span class="ph-label">⟨ ORARI: da completare ⟩</span><br>
+              Apertura per ogni giorno della settimana e giorno di chiusura: da inserire.
+            </span>
+          </div>
+        </div>
+
+        <!-- a piena larghezza, non dentro la colonna sinistra: così la riga del visivo arriva
+             su entrambe le linee del contenitore, non solo su quella di sinistra (SR-6) -->
+        <figure class="visit__figure">
+          <img src="assets/img/vetrina-negozio.svg" width="800" height="600" loading="lazy" decoding="async" alt="Segnaposto grafico: qui andrà una fotografia della vetrina del negozio. Immagine non reale, da sostituire.">
+        </figure>
+
+        <div class="visit__map">
+          <div class="mapbox" data-mapbox>
+            <img class="mapbox__wordmark" src="assets/img/monogramma-sfondo.svg" alt="" aria-hidden="true">
+            <div class="mapbox__placeholder">
+              <svg class="mapbox__glyph" viewBox="0 0 120 90" aria-hidden="true" focusable="false">
+                <path d="M6 70 L34 56 L62 70 L90 54 L114 66" fill="none" stroke="#A6232B" stroke-width="2" stroke-dasharray="1 9" stroke-linecap="round"/>
+                <circle cx="62" cy="70" r="2.5" fill="#A6232B"/>
+                <circle cx="34" cy="56" r="2.5" fill="#A6232B"/>
+                <circle cx="90" cy="54" r="2.5" fill="#A6232B"/>
+                <path d="M60 10 C46 10 36 20 36 33 C36 50 60 70 60 70 C60 70 84 50 84 33 C84 20 74 10 60 10 Z" fill="none" stroke="#16192A" stroke-width="2.5"/>
+                <circle cx="60" cy="33" r="10" fill="#16192A"/>
+              </svg>
+              <p><strong>Mappa</strong></p>
+              <p class="mapbox__notice">La mappa di Google non si carica da sola: attivandola qui sotto, Google può installare cookie di terze parti. Dettagli nella <a class="link" href="privacy.html">pagina privacy</a>.</p>
+            </div>
+            <div class="mapbox__frame" data-map-frame></div>
+            <div class="mapbox__actions">
+              <button type="button" class="btn btn--primary" data-map-show>Mostra la mappa</button>
+              <a class="link" data-map-open href="https://www.google.com/maps" target="_blank" rel="noopener">Apri in Google Maps</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- 6. Piede (footer.closing: la chiusura della pagina a schermo intero, SR-6) -->
+<footer class="site-footer closing">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div>
+        <div class="footer__brand">
+          <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+            <circle cx="50" cy="50" r="47" fill="#FAF5E2" stroke="#A6232B" stroke-width="4"/>
+            <circle cx="50" cy="50" r="38" fill="none" stroke="#A6232B" stroke-width="1" opacity="0.5"/>
+            <path d="M31 30 L41 30 L41 60 L58 60 L58 69 L31 69 Z" fill="#16192A"/>
+            <path d="M69.5 37.5 A19 19 0 1 0 69.5 63.5 L69.5 54.5 L60.5 54.5 L60.5 46.5 L78 46.5 L78 67 A27 27 0 1 1 78 33 Z" fill="#16192A"/>
+          </svg>
+          <span>La Vetrina delle Bontà<br><small>Lucaroni &amp; Grilli</small></span>
+        </div>
+        <p class="footer__ph"><span class="ph" data-ph="RAGIONE_SOCIALE">⟨ RAGIONE_SOCIALE: da completare ⟩</span></p>
+        <p class="footer__ph"><span class="ph" data-ph="PIVA">⟨ PIVA: da completare ⟩</span></p>
+      </div>
+
+      <div class="footer__col">
+        <h3>Sezioni</h3>
+        <ul>
+          <li><a href="#mestieri">Mestieri</a></li>
+          <li><a href="#storia">Storia</a></li>
+          <li><a href="#ordinazione">Ordinazioni</a></li>
+          <li><a href="#dove-siamo">Visita</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h3>Contatti e social</h3>
+        <ul class="footer__ph">
+          <li><span class="ph" data-ph="TELEFONO">⟨ TELEFONO: da completare ⟩</span></li>
+          <li><span class="ph" data-ph="EMAIL">⟨ EMAIL: da completare ⟩</span></li>
+          <li><span class="ph" data-ph="SOCIAL">⟨ SOCIAL: da completare ⟩</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__legal">
+      <p class="footer__legal-brand">© 2026 La Vetrina delle Bontà — Lucaroni &amp; Grilli</p>
+      <div class="footer__legal-right">
+        <ul class="footer__legal-links">
+          <li><a class="link" href="privacy.html">Privacy e cookie</a></li>
+        </ul>
+        <details class="credits">
+          <summary>Note sulle immagini</summary>
+          <p>Le fotografie del negozio non sono ancora disponibili: ogni immagine di questa pagina è un segnaposto grafico nei colori del marchio, da sostituire con fotografie reali della bottega.</p>
+        </details>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!--
+  Dati strutturati schema.org/Bakery — tenuti SPENTI di proposito.
+  Motivo (vedi DESIGN.md §6 e §8): finché indirizzo, orari, telefono e ragione sociale
+  restano segnaposto, pubblicare un blocco JSON-LD con quei dati significherebbe
+  dichiarare a Google dati falsi (un indirizzo o un orario inventati). Quando i
+  dati reali della §2 di DESIGN.md saranno compilati, togliere questo commento
+  e completare i campi: solo allora il blocco va reso attivo.
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Bakery",
+  "name": "La Vetrina delle Bontà",
+  "alternateName": "Lucaroni & Grilli",
+  "image": "",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "INDIRIZZO DA COMPLETARE",
+    "addressLocality": "",
+    "postalCode": "",
+    "addressCountry": "IT"
+  },
+  "telephone": "TELEFONO DA COMPLETARE",
+  "email": "EMAIL DA COMPLETARE",
+  "openingHoursSpecification": [],
+  "servesCuisine": ["Pasticceria", "Caffetteria", "Panetteria", "Norcineria"]
+}
+</script>
+-->
+
+<script src="assets/js/site.js" defer></script>
+<!-- Il momento "word-highlight" (statement §2) viene dal kit taste-skill, copiato in locale
+     (deroga §D): nessuna chiamata a CDN, i file restano dentro assets/moments/. -->
+<script type="module" src="assets/moments/moments.js"></script>
+</body>
+</html>

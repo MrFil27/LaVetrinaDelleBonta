@@ -1,0 +1,27 @@
+[
+  {
+    "check": "copy-fact",
+    "target": "h1#hero-h \"La Vetrina delle Bontà\"",
+    "reason": "Nessun fatto concreto esiste per questa attività. Il committente non ha fornito indirizzo, data di fondazione, numeri o prezzi, e ha dato istruzione esplicita e ripetuta di non inventare alcun dato: un numero o un luogo plausibile ma falso sul primo schermo sarebbe l'errore più grave possibile in questo lavoro. Il rilievo si chiude da solo quando i segnaposto della sezione 2 di DESIGN.md verranno compilati con i dati reali, prima della pubblicazione."
+  },
+  {
+    "check": "split-pair",
+    "target": "article#caffetteria \"02 — Caffetteria La caffetteria ⟨ MESTIE\"",
+    "reason": "La critica visiva del giro 2 ha giudicato la griglia 2x2 precedente un effetto 'feature grid' da template e ha chiesto esplicitamente di ripristinare i quattro blocchi a tutta larghezza alternati foto/testo prescritti da DESIGN.md §4, con l'istruzione di non tornare alle schede anche se questo avesse fatto riemergere FAIL di ritmo. L'alternanza (foto a sinistra nelle righe pari) è quindi una decisione del cliente, non un errore: soddisfarla contraddice necessariamente la regola 'testo sempre a sinistra' di questo controllo, che assume una sola composizione possibile. Il testo resta comunque allineato in alto con l'immagine (split-pair sull'altezza risolto)."
+  },
+  {
+    "check": "split-pair",
+    "target": "article#norcineria \"04 — Norcineria La norcineria ⟨ MESTIERI\"",
+    "reason": "Stessa ragione della scheda Caffetteria: è la seconda riga alternata (foto a sinistra) richiesta esplicitamente dalla critica visiva del giro 2 in sostituzione della griglia 2x2, per evitare l'effetto 'quattro schede intercambiabili'. Vedi la deroga gemella su article#caffetteria."
+  },
+  {
+    "check": "section-height",
+    "target": "footer.site-footer.closing \"La Vetrina delle BontàLucaroni & Grilli \"",
+    "reason": "La critica visiva del giro 2 ha rilevato che il piede, forzato a una schermata intera (min-height:100vh), lasciava ~350px di inchiostro vuoto sotto ai suoi blocchi perché il suo contenuto reale (ragione sociale, P.IVA, sezioni, contatti, riga legale) non basta a riempirla, e ha chiesto esplicitamente di togliere il vincolo di altezza piena e lasciarlo alto quanto il suo contenuto: 'sono due decisioni prese dal cliente, non negoziabili'. Il piede ora è alto 571px (il suo contenuto reale, reso più generoso dove possibile): forzarlo di nuovo a 900px reintrodurrebbe lo stesso vuoto vistoso appena tolto, e non ho contenuti reali in più da aggiungere senza inventarli."
+  },
+  {
+    "check": "one-section",
+    "target": "section#dove-siamo \"Dove siamo Dove siamo ⟨ INDIRIZZO: da co\"",
+    "reason": "Conseguenza diretta e inevitabile della stessa decisione del cliente di non forzare il piede a una schermata intera (vedi la deroga su footer.site-footer.closing): essendo l'ultima sezione della pagina più corta di una schermata piena, la schermata virtuale alla sua altezza mostra necessariamente anche la coda della sezione precedente. Non è risolvibile senza o forzare di nuovo il piede (rifiutato dal cliente) o accorciare 'Dove siamo' sotto la sua altezza forzata di una schermata (SR-2), che richiederebbe di togliere contenuto reale (indirizzo, orari, telefono, mappa)."
+  }
+]

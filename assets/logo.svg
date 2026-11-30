@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-labelledby="lg-mark-title">
+  <title id="lg-mark-title">Monogramma LG, La Vetrina delle Bontà, Lucaroni &amp; Grilli</title>
+  <circle cx="50" cy="50" r="47" fill="#FAF5E2" stroke="#A6232B" stroke-width="4"/>
+  <circle cx="50" cy="50" r="38" fill="none" stroke="#A6232B" stroke-width="1" opacity="0.5"/>
+  <!-- L -->
+  <path d="M31 30 L41 30 L41 60 L58 60 L58 69 L31 69 Z" fill="#16192A"/>
+  <!-- G -->
+  <path d="M69.5 37.5
+           A19 19 0 1 0 69.5 63.5
+           L69.5 54.5
+           L60.5 54.5
+           L60.5 46.5
+           L78 46.5
+           L78 67
+           A27 27 0 1 1 78 33
+           Z" fill="#16192A"/>
+</svg>

@@ -1,0 +1,825 @@
+/*
+  La Vetrina delle Bontà — foglio di stile unico del sito.
+  Direzione grafica: "Insegna moderna" (vedi DESIGN.md §5).
+  Palette campionata dal logo, angoli vivi, griglia netta, tipografia grande.
+  Font serviti in locale (assets/fonts/), nessuna chiamata esterna.
+*/
+
+/* ---------- Font locali ---------- */
+@font-face {
+  font-family: 'Fraunces';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url('../fonts/fraunces-variable.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url('../fonts/inter-variable.woff2') format('woff2');
+}
+
+/* ---------- Reset minimo ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+img, svg { max-width: 100%; display: block; }
+/* scorrimento morbido quando si clicca una voce del menu; chi ha chiesto meno animazioni
+   al sistema operativo salta subito alla sezione */
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* ---------- Token ---------- */
+:root {
+  /* palette */
+  --bg: #FAF5E2;
+  --bg-alt: #F2E9CE;
+  --bordeaux: #A6232B;
+  --bordeaux-dark: #7E161D;
+  --ink: #16192A;
+  --accent: #2A576E;
+  --ivory: #FAF5E2;
+  --muted: #55596b;
+  --line: rgba(22, 25, 42, 0.16);
+
+  /* placeholder */
+  --ph-bg: rgba(166, 35, 43, 0.10);
+  --ph-border: var(--bordeaux);
+
+  /* tipografia */
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* spaziatura (scala 8px) */
+  --s-1: 4px;  --s-2: 8px;  --s-3: 12px; --s-4: 16px;
+  --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px;
+  --s-9: 96px; --s-10: 128px;
+
+  /* struttura: griglia e ritmo della skill (layout-v4.md), una bottega: contenitore 1200px,
+     margini 120/48/24, 12 colonne, 24px di gutter, sezioni esattamente 1 o 2 schermi */
+  --wrap-max: 1200px;
+  --margin: 24px;       /* margine della .wrap: 24 sotto i 640px */
+  --grid-gap: 24px;     /* gutter interno della griglia a 12 colonne */
+  /* alias: il controllo automatico della skill di costruzione legge --gutter come il gutter
+     di colonna (non il margine di pagina, che nel suo sistema ha un altro nome); qui --gutter
+     non governa nessuna regola propria, resta solo sincronizzato con --grid-gap per quel controllo */
+  --gutter: 24px;
+  --nav-h: 84px;        /* 64px sotto i 640px: barra alta abbastanza da rendere leggibile il logo */
+  --padt: 96px;         /* padding-top di ogni sezione: 120px dai 640px in su */
+  --padb: 48px;         /* padding-bottom di ogni sezione: 72px dai 640px in su */
+  --hgap: 24px;         /* spazio fra la barra e il testo dell'apertura: 40px dai 640px in su */
+  --hpadb: 24px;        /* padding-bottom dell'apertura: 64px dai 640px in su */
+  --radius: 0px; /* angoli vivi ovunque */
+  --ease: cubic-bezier(.2,.8,.2,1);
+}
+@media (min-width: 640px) {
+  :root { --margin: 48px; --padt: 120px; --padb: 72px; --hgap: 40px; --hpadb: 64px; --nav-h: 84px; }
+}
+@media (max-width: 639px) {
+  :root { --nav-h: 64px; }
+}
+@media (min-width: 1024px) {
+  :root { --margin: 120px; }
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1, h2, h3 { font-family: var(--font-display); font-weight: 400; line-height: 1.08; letter-spacing: -0.01em; margin: 0; color: var(--ink); }
+h2 { font-size: clamp(1.9rem, 1.1rem + 2.6vw, 2.75rem); }
+h3 { font-size: clamp(1.25rem, 1rem + 1vw, 1.6rem); font-weight: 500; }
+p { margin: 0; }
+a { color: inherit; }
+
+/* ---------- Griglia e contenitore ----------
+   Un solo .wrap per barra, sezioni e piede: margine uguale a sinistra e a destra (120px da 1024px,
+   48px da 640px, 24px sotto), mai per padding ma sottraendo il margine alla larghezza, cosi le linee
+   sono sempre alla stessa x (SR-6). */
+.wrap {
+  /* 100vw, non 100%: così le linee del contenitore restano le stesse con o senza scrollbar verticale
+     (100% si riduce della larghezza della scrollbar, spostando tutto di qualche pixel) */
+  width: min(100vw - 2 * var(--margin), var(--wrap-max));
+  margin-inline: auto;
+  padding-inline: 0;
+}
+.measure { max-width: 68ch; }
+
+/* griglia a 12 colonne, 24px di gutter interno: le stesse linee di colonna della skill (layout-v4.md §4) */
+.grid-12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--grid-gap); }
+.g-a { grid-column: 1 / 7; }   /* metà sinistra di una coppia 6/6 */
+.g-b { grid-column: 7 / 13; }  /* metà destra di una coppia 6/6 */
+@media (max-width: 1023px) {
+  .grid-12.split-stack { display: flex; flex-direction: column; gap: var(--s-7); }
+  .grid-12.split-stack > .g-a, .grid-12.split-stack > .g-b { grid-column: auto; }
+}
+
+/* ---------- Una sezione per schermo (SR-2): ogni sezione dopo l'apertura è esattamente 1 o 2
+   schermi (--h), con lo stesso padding sopra/sotto su tutta la pagina. Il piede ne è escluso
+   apposta (vedi la regola footer.closing più sotto): forzargli la stessa altezza piena lasciava
+   uno spazio vuoto sotto ai suoi blocchi, perché non ha abbastanza contenuto da riempirla. */
+main > section {
+  box-sizing: border-box;
+  min-height: calc(var(--h, 1) * 100vh);
+  padding: var(--padt) 0 var(--padb);
+}
+footer.closing {
+  box-sizing: border-box;
+  padding: var(--padt) 0 var(--padb);
+}
+.section { padding: var(--padt) 0 var(--padb); }
+.section--alt { background: var(--bg-alt); }
+/* "I quattro mestieri" tiene quattro righe complete: due schermi, non uno (SR-2) */
+#mestieri { --h: 2; }
+.section__head { margin-bottom: var(--s-7); }
+.section__head .kicker {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--bordeaux);
+  margin-bottom: var(--s-3);
+}
+.section__lead { margin-top: var(--s-3); max-width: 60ch; font-size: 1.0625rem; color: var(--ink); }
+
+/* ---------- Skip link ----------
+   Primo figlio della .wrap della barra: fuori dal flusso finché non riceve il focus (così non
+   sposta il logo), poi appare sopra tutto. */
+.skip-link {
+  position: absolute;
+  left: var(--s-4);
+  top: -60px;
+  background: var(--ink);
+  color: var(--bg);
+  padding: var(--s-3) var(--s-5);
+  z-index: 100;
+  text-decoration: none;
+  font-weight: 500;
+  transition: top 150ms var(--ease);
+}
+.skip-link:focus { top: var(--s-4); }
+
+/* Un controllo a fuoco non deve mai restare nascosto sotto la barra fissa */
+:where(a, button, input, select, textarea, summary, [tabindex]) {
+  scroll-margin-top: calc(var(--nav-h) + 16px);
+}
+
+/* ---------- Focus ----------
+   Mostriamo l'anello anche su :focus semplice, non solo su :focus-visible:
+   alcuni browser e strumenti di verifica impostano il focus via script senza
+   attivare l'euristica di :focus-visible, e il focus deve restare sempre visibile. */
+:focus, :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.btn:focus, .nav__link:focus, a:focus-visible { outline-offset: 3px; }
+
+/* ---------- Header / nav ---------- */
+.nav {
+  position: fixed;
+  inset-inline: 0;
+  top: 0;
+  z-index: 50;
+  height: var(--nav-h);
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+.nav__bar {
+  position: relative; /* perché lo skip-link (position:absolute) resti dentro le linee della .wrap */
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+}
+.nav__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  min-height: 44px;
+  text-decoration: none;
+  flex-shrink: 1;
+  min-width: 0;
+}
+/* logo originale (assets/img/logo.png, ricavato da material/logo.png con lo sfondo blu reso trasparente): alto quasi quanto la barra, così la scritta resta leggibile */
+.nav__logo { display: block; height: calc(var(--nav-h) - 14px); width: auto; flex-shrink: 0; }
+
+.nav__links {
+  display: flex;
+  align-items: center;
+  gap: var(--s-5);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex-shrink: 0;
+}
+.nav__link {
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-decoration: none;
+  color: var(--ink);
+  position: relative;
+  padding-block: 4px;
+  white-space: nowrap;
+}
+.nav__link::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 100%;
+  bottom: 0;
+  height: 1px;
+  background: var(--bordeaux);
+  transition: right 150ms var(--ease);
+}
+.nav__link:hover::after, .nav__link:focus-visible::after { right: 0; }
+/* la sezione a schermo, segnata da site.js (IntersectionObserver): senza JS nessuna voce si
+   marca mai, il menu resta comunque usabile (progressive enhancement) */
+.nav__link.is-current { color: var(--bordeaux-dark); }
+.nav__link.is-current::after { right: 0; }
+
+.nav__phone {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--bordeaux-dark);
+  white-space: nowrap;
+  text-decoration: none;
+  min-height: 44px;
+}
+.nav__phone:hover { color: var(--ink); }
+/* il badge .ph porta un padding decorativo (bordo tratteggiato): qui è l'ultimo elemento
+   della barra, quindi quel padding a destra va tolto perché il testo (non solo la cornice)
+   arrivi sulla linea destra del contenitore, senza spostare la cornice oltre la linea (SR-6) */
+.nav__actions .ph { padding-right: 0; }
+.nav__actions { display: flex; align-items: center; gap: var(--s-5); flex-shrink: 0; }
+
+.nav__toggle {
+  display: none;
+}
+
+/* menu mobile nativo con <details> — funziona senza JS */
+.nav-mobile { display: none; flex-shrink: 0; }
+.nav-mobile summary {
+  list-style: none;
+  cursor: pointer;
+  width: 44px; height: 44px;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid var(--line);
+}
+.nav-mobile summary::-webkit-details-marker { display: none; }
+.nav-mobile summary .bars { position: relative; width: 20px; height: 14px; }
+.nav-mobile summary .bars span {
+  position: absolute; left: 0; right: 0; height: 2px; background: var(--ink);
+}
+.nav-mobile summary .bars span:nth-child(1) { top: 0; }
+.nav-mobile summary .bars span:nth-child(2) { top: 6px; }
+.nav-mobile summary .bars span:nth-child(3) { top: 12px; }
+.nav-mobile[open] summary .bars span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.nav-mobile[open] summary .bars span:nth-child(2) { opacity: 0; }
+.nav-mobile[open] summary .bars span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+/* alto quanto il suo contenuto (quattro voci più il telefono), non tutta la viewport: un
+   pannello pieno con un terzo di contenuto lasciava ~500px di vuoto sotto */
+.nav-mobile__panel {
+  position: fixed;
+  top: var(--nav-h);
+  left: 0;
+  right: 0;
+  max-height: calc(100vh - var(--nav-h));
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  padding: var(--s-6) var(--margin);
+  overflow-y: auto;
+  z-index: 49;
+}
+.nav-mobile__panel ul { list-style: none; margin: 0 0 var(--s-6); padding: 0; }
+.nav-mobile__panel li { border-bottom: 1px solid var(--line); }
+.nav-mobile__panel a {
+  display: block;
+  padding: var(--s-4) 0;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  text-decoration: none;
+  color: var(--ink);
+}
+.nav-mobile__phone {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--bordeaux-dark);
+}
+.nav-mobile__phone a { color: inherit; display: inline-flex; align-items: center; min-height: 44px; }
+
+/* ---------- Pulsanti ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  min-height: 48px;
+  padding: 0 var(--s-6);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 500;
+  text-decoration: none;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform 150ms var(--ease), background-color 150ms var(--ease), color 150ms var(--ease), border-color 150ms var(--ease);
+  white-space: nowrap;
+}
+.btn--primary { background: var(--bordeaux); color: var(--ivory); }
+.btn--primary:hover { background: var(--bordeaux-dark); transform: translateY(-1px); }
+.btn--primary:active { transform: translateY(1px) scale(0.985); }
+.btn--secondary { background: transparent; color: var(--ink); border-color: var(--ink); }
+.btn--secondary:hover { background: var(--ink); color: var(--bg); transform: translateY(-1px); }
+.btn--secondary:active { transform: translateY(1px) scale(0.985); }
+.btn--inverted { background: var(--ivory); color: var(--bordeaux-dark); }
+.btn--inverted:hover { background: var(--bg-alt); transform: translateY(-1px); }
+.btn-row { display: flex; flex-wrap: wrap; gap: var(--s-4); }
+
+.link {
+  text-decoration: none;
+  color: var(--bordeaux-dark);
+  font-weight: 500;
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 1px;
+  transition: color 150ms var(--ease);
+}
+.link:hover { color: var(--ink); }
+
+/* ---------- Segnaposto testuali ---------- */
+.ph {
+  display: inline-block;
+  max-width: 100%;
+  /* i token sono parole lunghe senza spazi (MESTIERI_CAFFETTERIA...): in una colonna stretta
+     (le schede 2x2 dei mestieri sul telefono) vanno a capo invece di sforare nella scheda
+     accanto (collide/overlap-text/cut-text) */
+  overflow-wrap: anywhere;
+  font-variant: small-caps;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  background: var(--ph-bg);
+  border: 1px dashed var(--ph-border);
+  color: var(--bordeaux-dark);
+  padding: 2px 10px;
+  line-height: 1.5;
+}
+.ph--block {
+  display: block;
+  width: 100%;
+  padding: var(--s-4) 0; /* senza rientro orizzontale: il testo resta sulla linea del contenitore (SR-6) */
+  text-align: left;
+  font-variant: normal;
+  text-transform: none;
+}
+.ph--block .ph-label {
+  font-variant: small-caps;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+/* ---------- Hero / apertura (esattamente il primo schermo, SR-1) ---------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  height: 100vh;
+  box-sizing: border-box;
+  padding: calc(var(--nav-h) + var(--hgap)) 0 var(--hpadb);
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+}
+.hero__grid {
+  position: relative;
+  z-index: 1;
+}
+/* medaglione LG del logo, in filigrana a destra: entra da destra (il lato più vicino)
+   insieme all'apertura. Su mobile è più grande dello spazio e sporge oltre il bordo destro,
+   quindi se ne vede solo una parte; su desktop sta tutto nello schermo. */
+.hero__medallion {
+  --d: 88vw;
+  --op: 0.12;
+  display: block;
+  position: absolute;
+  z-index: 0;
+  width: var(--d);
+  height: var(--d);
+  right: -34vw;
+  top: calc(var(--nav-h) + 12px);
+  opacity: var(--op);
+  pointer-events: none;
+}
+@media (min-width: 1024px) {
+  .hero__medallion {
+    --d: min(50vw, calc(100vh - var(--nav-h) - 120px));
+    --op: 0.16;
+    right: 3vw;
+    /* in alto, poco sotto la barra: allineato all'inizio del testo dell'apertura */
+    top: calc(var(--nav-h) + 32px);
+  }
+}
+html.m-enter .hero__medallion { opacity: 0; transform: translateX(96px); }
+html.m-enter-done .hero__medallion {
+  opacity: var(--op);
+  transform: none;
+  transition: opacity 1100ms var(--ease), transform 1100ms var(--ease);
+  transition-delay: 120ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  html.m-enter .hero__medallion { opacity: var(--op); transform: none; transition: none; }
+}
+.hero__kicker {
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: var(--s-4);
+}
+.hero h1 {
+  font-size: clamp(2.4rem, 7vw, 5.6rem);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+}
+.hero__h1-cat {
+  display: block;
+  margin-top: var(--s-3);
+  font-size: clamp(1rem, 0.6vw + 0.85rem, 1.3rem);
+  font-weight: 400;
+  color: var(--bordeaux-dark);
+}
+.hero__firma {
+  margin-top: var(--s-5);
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 1vw + 0.9rem, 1.5rem);
+  color: var(--bordeaux-dark);
+}
+.hero__anno { font-family: var(--font-body); font-size: 0.95rem; color: var(--ink); margin-left: var(--s-2); }
+.hero__lead {
+  margin-top: var(--s-6);
+  font-size: 1.125rem;
+  max-width: 48ch;
+  color: var(--ink);
+}
+.hero .btn-row { margin-top: var(--s-7); }
+
+/* striscia di accesso rapido ai quattro mestieri, dentro il testo dell'apertura: una riga sola,
+   sotto i 96px di un docked strip (layout-v4.md §3), non un terzo stile di pulsante */
+.hero__crafts { width: 100%; margin-top: var(--s-7); border-top: 1px solid var(--line); padding-top: var(--s-4); }
+.craft-stack {
+  width: 100%;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--s-2) var(--s-6);
+}
+.craft-stack a {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-height: 44px;
+  gap: 2px;
+  text-decoration: none;
+  color: var(--ink);
+  font-size: 0.95rem;
+  transition: color 150ms var(--ease);
+}
+.craft-stack a:hover, .craft-stack a:focus-visible { color: var(--bordeaux-dark); }
+.craft-stack .n {
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  color: var(--bordeaux);
+  font-weight: 600;
+}
+.craft-stack .name {
+  font-family: var(--font-body);
+  font-weight: 500;
+}
+
+/* ---------- Statement / word-highlight (assets/moments/word-highlight, copiato in locale: vedi DESIGN.md §3, nota di cantiere) ---------- */
+.statement {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.5rem, 1rem + 2vw, 2.4rem);
+  line-height: 1.25;
+  max-width: 880px;
+  margin-bottom: 0;
+}
+/* ripiego senza JS o se il modulo del momento non carica: tutta la frase in inchiostro */
+.statement strong { font-weight: inherit; color: var(--bordeaux); }
+
+/* ---------- I quattro mestieri ----------
+   Quattro blocchi a tutta larghezza, alternati foto/testo (DESIGN.md §4): ogni mestiere ha un
+   proprio momento nello scroll, non una scheda intercambiabile in una griglia di feature. */
+.crafts { display: flex; flex-direction: column; gap: 0; }
+.craft {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--grid-gap);
+  /* flex-start, non center: le due colonne di uno split sono allineate in alto, non centrate
+     l'una sull'altra (SR-8) */
+  align-items: flex-start;
+  padding-block: var(--s-6);
+  border-bottom: 1px solid var(--line);
+}
+.craft:first-child { padding-top: 0; }
+.craft:last-child { border-bottom: none; padding-bottom: 0; }
+/* grid-row:1 su entrambe: nel markup la foto viene prima del testo, e senza riga fissa il
+   testo delle righe non alternate finiva sotto la foto invece che accanto */
+.craft__text { grid-column: 1 / 7; grid-row: 1; margin: 0; }
+.craft__media { grid-column: 7 / 13; grid-row: 1; margin: 0; }
+/* alterna: le righe pari portano la foto a sinistra e il testo a destra */
+.craft--reverse .craft__text { grid-column: 7 / 13; }
+.craft--reverse .craft__media { grid-column: 1 / 7; }
+.craft__figure { margin: 0; aspect-ratio: 4 / 3; overflow: hidden; border: 1px solid var(--line); }
+.craft__figure img { width: 100%; height: 100%; object-fit: cover; }
+@media (min-width: 1024px) {
+  /* più bassa del 4:3 pieno: quattro foto a questa altezza, con il testo, stanno in due
+     schermate piene (SR-2) invece di sforarle */
+  .craft__figure { aspect-ratio: auto; height: 212px; }
+}
+.craft__eyebrow { font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--bordeaux); }
+.craft h3 { margin-top: var(--s-3); font-size: clamp(1.4rem, 1.1rem + 1vw, 1.9rem); }
+.craft p.lede { margin-top: var(--s-3); color: var(--ink); max-width: 46ch; }
+.craft .ph--block { margin-top: var(--s-4); }
+@media (max-width: 1023px) {
+  /* una colonna sola: l'ordine nel markup (foto, poi testo) resta lo stesso per ogni riga,
+     alternata o no, così la lettura in pila è sempre coerente */
+  .craft {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-3);
+    align-items: stretch;
+    padding-block: var(--s-4);
+  }
+  .craft__text, .craft__media,
+  .craft--reverse .craft__text, .craft--reverse .craft__media { grid-column: auto; }
+  /* 16:9 a tutta larghezza: la vecchia striscia alta 92px tagliava l'immagine e sembrava un errore */
+  .craft__figure { aspect-ratio: 16 / 9; height: auto; }
+}
+
+/* ---------- La bottega (storia) ---------- */
+/* flex-start (non stretch/center): le due colonne di uno split restano allineate in alto
+   (SR-8). Il vuoto sotto al testo si chiude avvicinando l'altezza della figura a quella del
+   testo (sotto), non centrando il testo nell'altezza della figura. */
+.storia { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--grid-gap); align-items: flex-start; }
+.storia__text { grid-column: 1 / 7; margin: 0; max-width: 62ch; }
+.storia__text p + p { margin-top: var(--s-4); }
+.storia__figure { grid-column: 7 / 13; margin: 0; aspect-ratio: 4 / 3; border: 1px solid var(--line); overflow: hidden; }
+.storia__figure img { width: 100%; height: 100%; object-fit: cover; }
+@media (min-width: 1024px) {
+  /* 16:9: alta 580px lasciava un vuoto enorme accanto a un testo di poche righe */
+  .storia__figure { aspect-ratio: 16 / 9; height: auto; }
+}
+@media (max-width: 1023px) {
+  .storia {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-6);
+    /* la regola di base (desktop, griglia) imposta align-items:flex-start: in un flex a
+       colonna questo farebbe collassare la figura alla larghezza del suo contenuto (bug
+       osservato: la foto segnaposto si riduceva a pochi px). Qui va ripristinato lo stretch. */
+    align-items: stretch;
+  }
+  .storia__text, .storia__figure { grid-column: auto; }
+  /* 16:9 come le foto dei mestieri: quadrata, sul tablet arrivava a 672px di altezza */
+  .storia__figure { order: -1; aspect-ratio: 16 / 9; }
+}
+
+/* ---------- Su ordinazione ---------- */
+.orders__body { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--grid-gap); align-items: stretch; }
+.orders__table { grid-column: 1 / 7; margin: 0; border-top: 2px solid var(--ink); align-self: stretch; display: flex; flex-direction: column; }
+.orders__figure { grid-column: 7 / 13; margin: 0; height: 190px; border: 1px solid var(--line); overflow: hidden; align-self: stretch; }
+.orders__figure img { width: 100%; height: 100%; object-fit: cover; }
+@media (min-width: 1024px) {
+  /* più alta: la sezione "Su ordinazione" restava sotto al 55% di riempimento dello
+     schermo, con un vuoto sproporzionato prima del cambio di fondo successivo (SR-3/SR-7) */
+  .orders__figure { height: 400px; }
+}
+@media (max-width: 1023px) {
+  .orders__body { display: flex; flex-direction: column; gap: var(--s-6); align-items: stretch; }
+  .orders__table, .orders__figure { grid-column: auto; }
+}
+.orders__row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--s-5);
+  padding-block: var(--s-5);
+  border-bottom: 1px solid var(--line);
+  align-items: center;
+}
+.orders__row .t-label { font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink); }
+.orders__cta {
+  grid-column: 1 / -1;
+  margin-top: var(--s-8); /* separata dall'aria, non da una riga (SR-3) */
+  padding: 0;
+  color: var(--ink);
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--grid-gap);
+  row-gap: var(--s-5);
+  align-items: center;
+}
+.orders__cta > div:first-child { grid-column: 1 / 7; }
+.orders__cta h3 { color: var(--ink); font-size: clamp(1.3rem, 1rem + 0.8vw, 1.7rem); }
+.orders__cta p { margin-top: var(--s-2); }
+.orders__cta .ph { color: var(--bordeaux-dark); }
+/* in colonna, non in riga: così i due segnaposto condividono lo stesso bordo sinistro,
+   sulla linea della colonna 7 (SR-6), invece di cadere a x arbitrarie in una riga che va a capo */
+.orders__contacts { grid-column: 7 / 13; display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-3); }
+.orders__contacts p { margin: 0; }
+@media (max-width: 1023px) {
+  .orders__cta > div:first-child, .orders__contacts { grid-column: 1 / -1; }
+}
+
+/* ---------- Dove siamo ---------- */
+/* desktop: dati a sinistra, mappa a destra, stessa riga e allineati in alto; sotto i 1024px in colonna */
+.visit { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--grid-gap); align-items: start; }
+.visit__info { grid-column: 1 / 6; grid-row: 1; margin: 0; }
+.visit__map { grid-column: 6 / 13; grid-row: 1; margin: 0; }
+.visit address { font-style: normal; }
+.visit__addr {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 1rem + 1.4vw, 2rem);
+  line-height: 1.15;
+  margin: 0 0 var(--s-5);
+}
+.visit__addr .ph { font-size: 1.1rem; font-family: var(--font-body); vertical-align: middle; }
+.visit__info > p { margin: 0; }
+.hours { margin: var(--s-5) 0 0; }
+.visit__hours-label { margin: 0 0 8px; font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink); }
+.hours dl { display: grid; grid-template-columns: auto 1fr; gap: var(--s-2) var(--s-5); margin: 0; }
+.hours dt { font-weight: 500; }
+.hours dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+@media (max-width: 1023px) {
+  .visit { display: flex; flex-direction: column; gap: var(--s-6); align-items: stretch; }
+  .visit__info, .visit__map { grid-column: auto; grid-row: auto; }
+}
+
+.mapbox {
+  background: var(--bg-alt);
+  border: 2px solid var(--ink);
+  padding: var(--s-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+.mapbox__frame { aspect-ratio: 4 / 3; background: var(--bg); }
+.mapbox__frame iframe { display: block; width: 100%; height: 100%; border: 0; }
+.mapbox__actions { display: flex; flex-wrap: wrap; gap: var(--s-4); align-items: center; }
+.mapbox__actions .link { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* ---------- Footer ---------- */
+.site-footer {
+  background: var(--ink);
+  color: var(--bg);
+}
+/* il piede non forza più un'altezza di schermo (vedi sopra): resta alto quanto il suo contenuto,
+   con un margine fra i blocchi e la riga legale più ampio del solito --s-9, a compensare
+   l'assenza del vincolo di schermo intera */
+footer.closing.site-footer > .wrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-9);
+}
+.site-footer a { color: var(--bg); }
+.site-footer .link { color: var(--bg); }
+.footer__grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--grid-gap);
+  row-gap: var(--s-7);
+}
+.footer__grid > :nth-child(1) { grid-column: 1 / 7; }
+.footer__grid > :nth-child(2) { grid-column: 7 / 10; }
+.footer__grid > :nth-child(3) { grid-column: 10 / 13; }
+@media (max-width: 899px) {
+  .footer__grid > :nth-child(1) { grid-column: 1 / 13; }
+  .footer__grid > :nth-child(2) { grid-column: 1 / 7; }
+  .footer__grid > :nth-child(3) { grid-column: 7 / 13; }
+}
+@media (max-width: 639px) {
+  .footer__grid > :nth-child(1),
+  .footer__grid > :nth-child(2),
+  .footer__grid > :nth-child(3) { grid-column: 1 / 13; }
+}
+.footer__brand { display: flex; align-items: center; gap: var(--s-3); margin-bottom: var(--s-4); }
+.footer__col h3 { color: var(--bg); font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; font-family: var(--font-body); margin-bottom: var(--s-4); }
+.footer__col ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.footer__col a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; opacity: 0.88; }
+.footer__col a:hover { opacity: 1; text-decoration: underline; }
+.footer__ph .ph { background: rgba(250, 245, 226, 0.12); border-color: rgba(250, 245, 226, 0.5); color: var(--bg); }
+.footer__legal {
+  /* niente margin-top qui: il gap del flex (--s-9) fra i blocchi e la riga legale già separa i
+     due; sommare anche un margine qui raddoppiava lo spazio e lasciava un vuoto ingiustificato */
+  padding-top: var(--s-6);
+  border-top: 1px solid rgba(250, 245, 226, 0.18);
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--grid-gap);
+  row-gap: var(--s-4);
+  align-items: center;
+  font-size: 0.8rem;
+  opacity: 0.85;
+}
+.footer__legal-brand { grid-column: 1 / 7; margin: 0; }
+.footer__legal-right { grid-column: 7 / 13; display: flex; flex-wrap: wrap; gap: var(--s-5); align-items: center; }
+@media (max-width: 639px) {
+  .footer__legal-brand, .footer__legal-right { grid-column: 1 / 13; }
+}
+.footer__legal-links { display: flex; gap: var(--s-5); list-style: none; margin: 0; padding: 0; }
+.footer__legal-links .link { display: inline-flex; align-items: center; min-height: 44px; color: var(--bg); }
+.footer__legal-links .link:hover { color: var(--bordeaux); }
+
+/* ---------- Privacy page ---------- */
+.legal {
+  padding-top: calc(var(--nav-h) + var(--s-8));
+  padding-bottom: var(--s-9);
+}
+.legal h1 { font-size: clamp(2.2rem, 1.4rem + 3vw, 3.4rem); margin-bottom: var(--s-7); }
+.legal h2 { font-size: clamp(1.4rem, 1rem + 1.2vw, 1.8rem); margin-top: var(--s-8); margin-bottom: var(--s-4); }
+.legal p { max-width: 70ch; margin-bottom: var(--s-4); }
+.legal ul { max-width: 70ch; padding-left: 1.2em; }
+.legal li { margin-bottom: var(--s-3); }
+/* pagina 404: stessa impaginazione della privacy, con l'etichetta delle sezioni e i pulsanti */
+.legal .kicker { font-size: 0.8125rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--bordeaux); margin-bottom: var(--s-3); }
+.legal .btn-row { margin-top: var(--s-7); }
+/* la 404 ha poco testo: occupa almeno lo schermo, così il piede non sale a metà pagina */
+.legal--error { min-height: calc(100vh - 120px); }
+
+/* ---------- Hero entrance (rispetta prefers-reduced-motion) ---------- */
+html.m-enter .hero [data-enter-el] { opacity: 0; transform: translateY(14px); }
+html.m-enter-done .hero [data-enter-el],
+html:not(.m-enter) .hero [data-enter-el] {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 520ms var(--ease), transform 520ms var(--ease);
+}
+html.m-enter-done .hero [data-enter-el]:nth-child(1) { transition-delay: 0ms; }
+html.m-enter-done .hero [data-enter-el]:nth-child(2) { transition-delay: 60ms; }
+html.m-enter-done .hero [data-enter-el]:nth-child(3) { transition-delay: 120ms; }
+html.m-enter-done .hero [data-enter-el]:nth-child(4) { transition-delay: 180ms; }
+@media (prefers-reduced-motion: reduce) {
+  html.m-enter .hero [data-enter-el] { opacity: 1; transform: none; transition: none; }
+}
+
+/* ---------- Comparsa allo scorrimento ----------
+   site.js mette data-reveal sui blocchi sotto la prima schermata e aggiunge .is-visible quando
+   entrano nello schermo. Senza JavaScript, o con meno animazioni richieste, tutto resta visibile. */
+html.has-js [data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 700ms var(--ease), transform 700ms var(--ease);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+/* le foto affiancate al testo entrano dal loro lato */
+html.has-js [data-reveal="left"] { transform: translateX(-56px); }
+html.has-js [data-reveal="right"] { transform: translateX(56px); }
+html.has-js [data-reveal].is-visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  html.has-js [data-reveal] { opacity: 1; transform: none; transition: none; }
+}
+
+/* ---------- Immagini e card con link: zoom 1.03 / lift 2px ---------- */
+a.m-zoom { display: block; overflow: hidden; }
+a.m-zoom img { transition: transform 600ms var(--ease); }
+a.m-zoom:hover img, a.m-zoom:focus-visible img { transform: scale(1.03); }
+@media (prefers-reduced-motion: reduce) { a.m-zoom img { transition: none; } a.m-zoom:hover img { transform: none; } }
+
+/* ---------- Responsive: la pila di griglie per componente è sopra; qui solo la barra e l'apertura ---------- */
+@media (max-width: 1023px) {
+  .nav__links, .nav__actions .nav__phone { display: none; }
+  .nav-mobile { display: block; }
+  .nav__bar { justify-content: space-between; }
+  .hero { height: auto; min-height: 100vh; align-items: flex-start; }
+}
+
+@media (min-width: 1024px) {
+  .nav-mobile, .nav-mobile__panel { display: none !important; }
+}
+
+@media (max-width: 639px) {
+  .orders__row { gap: var(--s-2); }
+}
+
+@media (max-width: 400px) {
+  .nav__bar { gap: var(--s-3); }
+}
+
+/* niente overflow orizzontale a nessuna larghezza */
+html, body { max-width: 100%; overflow-x: hidden; }
