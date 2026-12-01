@@ -7,43 +7,53 @@
 <meta name="description" content="La pagina cercata non esiste sul sito della Vetrina delle Bontà.">
 <meta name="theme-color" content="#FAF5E2">
 <meta name="robots" content="noindex, nofollow">
-<!-- Percorsi assoluti (iniziano con /): il server mostra questa pagina a qualsiasi indirizzo
-     sbagliato, anche /a/b/c, quindi i percorsi relativi non troverebbero i file. -->
-<link rel="icon" type="image/svg+xml" href="/assets/img/medaglione.svg">
-<link rel="icon" type="image/png" sizes="180x180" href="/assets/img/favicon.png">
-<link rel="apple-touch-icon" href="/assets/img/favicon.png">
-<link rel="preload" href="/assets/fonts/fraunces-variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css">
+<!-- Questa pagina compare a qualsiasi indirizzo sbagliato (/test, /a/b/c...). Il sito può
+     stare nella radice di un dominio oppure in /LaVetrinaDelleBonta/ (GitHub Pages senza
+     dominio): lo script sceglie la <base> giusta, così stile, immagini e link puntano sempre
+     alla cartella del sito. Tutti i percorsi sotto sono relativi a quella base. -->
+<script>
+  (function () {
+    var repo = '/LaVetrinaDelleBonta/';
+    var path = location.pathname;
+    var base = path.toLowerCase().indexOf(repo.toLowerCase()) === 0 ? path.slice(0, repo.length) : '/';
+    document.write('<base href="' + base + '">');
+  })();
+</script>
+<link rel="icon" type="image/svg+xml" href="assets/img/medaglione.svg">
+<link rel="icon" type="image/png" sizes="180x180" href="assets/img/favicon.png">
+<link rel="apple-touch-icon" href="assets/img/favicon.png">
+<link rel="preload" href="assets/fonts/fraunces-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body>
 <a class="skip-link" href="#top">Salta al contenuto</a>
 
 <header class="nav">
   <div class="wrap nav__bar">
-    <a class="nav__brand" href="/" aria-label="La Vetrina delle Bontà, torna alla pagina principale">
-      <img class="nav__logo" src="/assets/img/logo.png" width="600" height="227" alt="">
+    <a class="nav__brand" href="./" aria-label="La Vetrina delle Bontà, torna alla pagina principale">
+      <img class="nav__logo" src="assets/img/logo.png" width="600" height="227" alt="">
     </a>
     <nav aria-label="Sezioni del sito">
       <ul class="nav__links">
-        <li><a class="nav__link" href="/#mestieri">Mestieri</a></li>
-        <li><a class="nav__link" href="/#storia">Storia</a></li>
-        <li><a class="nav__link" href="/#ordinazione">Ordinazioni</a></li>
-        <li><a class="nav__link" href="/#dove-siamo">Dove siamo</a></li>
+        <li><a class="nav__link" href="./#mestieri">Mestieri</a></li>
+        <li><a class="nav__link" href="./#storia">Storia</a></li>
+        <li><a class="nav__link" href="./#ordinazione">Ordinazioni</a></li>
+        <li><a class="nav__link" href="./#dove-siamo">Dove siamo</a></li>
       </ul>
     </nav>
     <div class="nav__actions">
-      <a class="link" href="/">Torna al sito</a>
+      <a class="link" href="./">Torna al sito</a>
     </div>
     <details class="nav-mobile">
       <summary aria-label="Apri il menu"><span class="bars"><span></span><span></span><span></span></span></summary>
       <div class="nav-mobile__panel">
         <ul>
-          <li><a href="/">Torna al sito</a></li>
-          <li><a href="/#mestieri">Mestieri</a></li>
-          <li><a href="/#storia">Storia</a></li>
-          <li><a href="/#ordinazione">Ordinazioni</a></li>
-          <li><a href="/#dove-siamo">Dove siamo</a></li>
+          <li><a href="./">Torna al sito</a></li>
+          <li><a href="./#mestieri">Mestieri</a></li>
+          <li><a href="./#storia">Storia</a></li>
+          <li><a href="./#ordinazione">Ordinazioni</a></li>
+          <li><a href="./#dove-siamo">Dove siamo</a></li>
         </ul>
       </div>
     </details>
@@ -58,8 +68,8 @@
       <p>La pagina che cerchi non c'è. Forse l'indirizzo è scritto male, oppure la pagina è stata spostata o tolta.</p>
       <p>Dalla pagina principale trovi tutto il resto, compresi indirizzo e contatti.</p>
       <div class="btn-row">
-        <a class="btn btn--primary" href="/">Torna alla pagina principale</a>
-        <a class="btn btn--secondary" href="/#dove-siamo">Dove siamo</a>
+        <a class="btn btn--primary" href="./">Torna alla pagina principale</a>
+        <a class="btn btn--secondary" href="./#dove-siamo">Dove siamo</a>
       </div>
     </div>
   </section>
@@ -70,11 +80,14 @@
     <div class="footer__legal">
       <p>© 2026 La Vetrina delle Bontà, Lucaroni &amp; Grilli</p>
       <ul class="footer__legal-links">
-        <li><a href="/privacy/">Privacy e cookie</a></li>
+        <li><a href="privacy/">Privacy e cookie</a></li>
       </ul>
     </div>
   </div>
 </footer>
 
+<script>
+  document.querySelector('.skip-link').href = location.href.split('#')[0] + '#top';
+</script>
 </body>
 </html>
